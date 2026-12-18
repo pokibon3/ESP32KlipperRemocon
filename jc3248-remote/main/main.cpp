@@ -14,7 +14,7 @@
 #include "nvs_flash.h"
 
 #include "jc3248_board/jc3248_display.hpp"
-#include "jc3248_board/jc3248_sound.hpp"
+#include "jc3248_sound/jc3248_sound.hpp"
 #include "lvgl.h"
 #include "plotter_remote/remote_backend.hpp"
 #include "plotter_remote/remote_chime.hpp"
