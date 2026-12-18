@@ -15,6 +15,7 @@ Guition JC3248W535 を pochitron2 のリモコンにするファームです。�
 - 本体とつながっていないときは、ヘッダーが「Starting」になり、Status タブに理由（WiFi に接続中、本体に接続中）が出ます。
 - 本体の G-code のエラー（`!!`）は、赤い帯で出ます。
 - ジョグなどは、命令を送るだけで、終わるのを待ちません。
+- 音：ボタンやタブを押すと短く「ピッ」と鳴り、印刷が終わってヘッドが止まると短いファンファーレが鳴ります（ESP32-2432S032C のリモコンと同じ）。スピーカーは板のスピーカーコネクタ（I2S アンプ：BCLK 42、LRCLK 2、DOUT 41、`components/jc3248_sound`）。音量は menuconfig の `Guition JC3248W535 speaker` → `Speaker volume`（既定 30%）
 - microSD カード（FAT32、SPI3：CS 10、MOSI 11、SCK 12、MISO 13）の扱いは ESP32-2432S032C のリモコンと同じです（`cyd32-remote/README.md` の「microSD カード」）。削除と上書きは確認してからです。
 
 ## 書き込み
