@@ -1,0 +1,15 @@
+Copyright (c) Kimiwo@pokibon
+
+Unless otherwise noted, the design files in this folder (CAD data,
+STL/3MF, drawings and images) are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License
+(CC BY-NC-SA 4.0).
+
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Exceptions:
+
+- Third-party models (for example cyd32/3_2_tft_lcd v3.step, the model of
+  the ESP32-2432S032C board) remain under the licenses of their original
+  authors and are not covered by CC BY-NC-SA 4.0.

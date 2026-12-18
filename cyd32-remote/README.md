@@ -1,14 +1,14 @@
 # Pochitron2 Remote（ESP32-2432S032C）
 
-3.2 インチの CYD（Sunton ESP32-2432S032C、静電容量タッチ）を pochitron2 のリモコンにするファームです。中身は JC3248W535 のリモコン（`tools/jc3248-remote`）と同じで、画面の大きさだけが違います。
+3.2 インチの CYD（Sunton ESP32-2432S032C、静電容量タッチ）を pochitron2 のリモコンにするファームです。中身は JC3248W535 のリモコン（`jc3248-remote`）と同じで、画面の大きさだけが違います。
 
-- 画面：本体の CYD と同じタッチ画面（`components/ui`、320×240）。5 つのタブ（Status、Files、Move、Macros、System）が使えます
+- 画面：本体の CYD と同じタッチ画面（ESP32Klipper の `components/ui`、320×240）。5 つのタブ（Status、Files、Move、Macros、System）が使えます
 - 通信：WiFi で本体の Moonraker 互換 API につなぎ、Mainsail と同じ WebSocket で状態を受け取って命令を送ります（`components/plotter_remote`）
 - Klipper の計算はしません
 - microSD カード：Files タブに `microSD` フォルダとして出ます（下記）
 - 音：ボタンやタブを押すと短く「ピッ」と鳴り、印刷が終わってヘッドが止まると短いファンファーレが鳴ります（スピーカーは SPEAK コネクタ、GPIO26 の DAC から正弦波）。音量は menuconfig の `CYD board` → `Speaker volume`（既定 30%）
 
-できることと設定（WiFi、本体のアドレス）は `tools/jc3248-remote/README.md` と同じです。
+できることと設定（WiFi、本体のアドレス）は `jc3248-remote/README.md` と同じです。
 
 ## ボード
 
@@ -17,9 +17,9 @@
 | 画面 ST7789（240×320、横向きで表示） | SPI2：SCLK 14、MOSI 13、MISO 12、CS 15、DC 2、バックライト 27 |
 | タッチ GT911 | I2C：SDA 33、SCL 32、RST 25、INT 21（アドレス 0x5D、だめなら 0x14） |
 | スピーカー | GPIO26（DAC チャンネル 2 → 板のアンプ） |
-| microSD | SPI3：SCK 18、MISO 19、MOSI 23、CS 5（`components/cyd_board/src/cyd_sd.cpp`） |
+| microSD | SPI3：SCK 18、MISO 19、MOSI 23、CS 5（ESP32Klipper の `components/cyd_board/src/cyd_sd.cpp`） |
 
-ESP32（PSRAM なし、フラッシュ 4MB）です。ピンは `components/cyd_board` で、menuconfig の `CYD board` → `Board` を `ESP32-2432S032C` にすると使います（`sdkconfig.defaults` で選択済み）。
+ESP32（PSRAM なし、フラッシュ 4MB）です。ピンは ESP32Klipper の `components/cyd_board` で、menuconfig の `CYD board` → `Board` を `ESP32-2432S032C` にすると使います（`sdkconfig.defaults` で選択済み）。
 
 ## microSD カード
 
@@ -38,10 +38,10 @@ FAT32 のカードを挿して起動すると、カードの G-code（`.gcode`�
 ## 書き込み
 
 ```sh
-cd tools/cyd32-remote
-idf.py -B ../../build/remote_cyd32 set-target esp32
-idf.py -B ../../build/remote_cyd32 menuconfig   # Pochitron2 Remote → WiFi password
-idf.py -B ../../build/remote_cyd32 -p /dev/cu.usbserial-XXXX flash monitor
+cd cyd32-remote
+idf.py -B ../build/remote_cyd32 set-target esp32
+idf.py -B ../build/remote_cyd32 menuconfig   # Pochitron2 Remote → WiFi password
+idf.py -B ../build/remote_cyd32 -p /dev/cu.usbserial-XXXX flash monitor
 ```
 
 初回は WebSocket クライアント（`espressif/esp_websocket_client`）を Espressif の部品の登録所から取ってきます（`managed_components/`、git には入れません）。

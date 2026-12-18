@@ -1,14 +1,17 @@
 # Pochitron2 Remote for the ESP32-2432S032C (3.2 inch CYD, capacitive
-# touch): the plotter's touch screen (components/ui, unchanged) on a
+# touch): the plotter's touch screen (ESP32Klipper/components/ui, unchanged) on a
 # separate board, talking to the plotter's Moonraker API over WiFi
-# (components/plotter_remote, as tools/jc3248-remote).
+# (components/plotter_remote, as jc3248-remote).
 #
-#   idf.py -B ../../build/cyd32_remote set-target esp32
-#   idf.py -B ../../build/cyd32_remote menuconfig   # Pochitron2 Remote
-#   idf.py -B ../../build/cyd32_remote -p /dev/cu.usbserial-XXXX flash
+#   idf.py -B ../build/remote_cyd32 set-target esp32
+#   idf.py -B ../build/remote_cyd32 menuconfig   # Pochitron2 Remote
+#   idf.py -B ../build/remote_cyd32 -p /dev/cu.usbserial-XXXX flash
 cmake_minimum_required(VERSION 3.16)
 
-set(EXTRA_COMPONENT_DIRS ${CMAKE_CURRENT_LIST_DIR}/../../components)
+# This repository's components, then the plotter's (the ESP32Klipper
+# submodule: ui, klippy, the boards)
+set(EXTRA_COMPONENT_DIRS ${CMAKE_CURRENT_LIST_DIR}/../components
+                         ${CMAKE_CURRENT_LIST_DIR}/../ESP32Klipper/components)
 set(SDKCONFIG ${CMAKE_BINARY_DIR}/sdkconfig)
 set(COMPONENTS main)
 

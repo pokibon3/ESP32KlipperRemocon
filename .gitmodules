@@ -1,0 +1,3 @@
+[submodule "ESP32Klipper"]
+	path = ESP32Klipper
+	url = https://github.com/pokibon3/ESP32Klipper.git

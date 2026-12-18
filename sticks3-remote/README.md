@@ -48,7 +48,7 @@ APパスワード（本体の画面に出るもの）は`include/secrets.h`に�
 ## ビルド
 
 ```bash
-cd tools/sticks3-remote
+cd sticks3-remote
 pio run
 ```
 

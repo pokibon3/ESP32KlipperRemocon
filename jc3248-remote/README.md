@@ -1,6 +1,6 @@
 # Pochitron2 Remote（JC3248W535）
 
-Guition JC3248W535 を pochitron2 のリモコンにするファームです。画面は、JC3248W535 でプロッタを動かすときと同じタッチ画面（`components/ui` の 5 つのタブ）をそのまま使います。Klipper の計算はしません。WiFi で本体の Moonraker 互換 API につなぎ、Mainsail と同じ WebSocket で状態を受け取り、命令を送ります。
+Guition JC3248W535 を pochitron2 のリモコンにするファームです。画面は、JC3248W535 でプロッタを動かすときと同じタッチ画面（ESP32Klipper の `components/ui` の 5 つのタブ）をそのまま使います。Klipper の計算はしません。WiFi で本体の Moonraker 互換 API につなぎ、Mainsail と同じ WebSocket で状態を受け取り、命令を送ります。
 
 ## できること
 
@@ -15,15 +15,15 @@ Guition JC3248W535 を pochitron2 のリモコンにするファームです。�
 - 本体とつながっていないときは、ヘッダーが「Starting」になり、Status タブに理由（WiFi に接続中、本体に接続中）が出ます。
 - 本体の G-code のエラー（`!!`）は、赤い帯で出ます。
 - ジョグなどは、命令を送るだけで、終わるのを待ちません。
-- microSD カード（FAT32、SPI3：CS 10、MOSI 11、SCK 12、MISO 13）の扱いは ESP32-2432S032C のリモコンと同じです（`tools/cyd32-remote/README.md` の「microSD カード」）。削除と上書きは確認してからです。
+- microSD カード（FAT32、SPI3：CS 10、MOSI 11、SCK 12、MISO 13）の扱いは ESP32-2432S032C のリモコンと同じです（`cyd32-remote/README.md` の「microSD カード」）。削除と上書きは確認してからです。
 
 ## 書き込み
 
 ```sh
-cd tools/jc3248-remote
-idf.py -B ../../build/jc3248_remote set-target esp32s3
-idf.py -B ../../build/jc3248_remote menuconfig   # Pochitron2 Remote → WiFi password
-idf.py -B ../../build/jc3248_remote -p /dev/cu.usbmodemXXXX flash
+cd jc3248-remote
+idf.py -B ../build/jc3248_remote set-target esp32s3
+idf.py -B ../build/jc3248_remote menuconfig   # Pochitron2 Remote → WiFi password
+idf.py -B ../build/jc3248_remote -p /dev/cu.usbmodemXXXX flash
 ```
 
 初回は、WebSocket クライアント（`espressif/esp_websocket_client`）を Espressif の部品の登録所から取ってきます（`managed_components/`、git には入れません）。

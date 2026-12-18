@@ -1,0 +1,10 @@
+/build/
+managed_components/
+.pio/
+.vscode/
+.claude/
+.claude-old/
+.DS_Store
+# Fusion/SolidCraft lock and backup files
+.~*.lock
+*.sc.bak
