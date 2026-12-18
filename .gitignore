@@ -8,3 +8,5 @@ managed_components/
 # Fusion/SolidCraft lock and backup files
 .~*.lock
 *.sc.bak
+# Third-party board model (not redistributed): kept locally only
+case/cyd32/3_2_tft_lcd v3.step

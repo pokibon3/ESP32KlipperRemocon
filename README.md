@@ -33,4 +33,3 @@ ESP32Klipper 側の部品を新しくするときは `git -C ESP32Klipper pull o
 | --- | --- |
 | ソースコード | [GPL-3.0](LICENSE)（ESP32Klipper と同じ） |
 | `case/` の設計データ（CAD、STL/3MF、画像） | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja)（[case/LICENSE](case/LICENSE)） |
-| `case/cyd32/3_2_tft_lcd v3.step`（基板のモデル） | 元の作者のライセンス |
