@@ -1,4 +1,4 @@
-# ESP32KlipperRemocom
+# ESP32KlipperRemocon
 
 [ESP32Klipper](https://github.com/pokibon3/ESP32Klipper)（pochitron2）のリモコンです。本体のアクセスポイント（`pochitron2`、`http://192.168.4.1`）に WiFi でつなぎ、Moonraker 互換 API で本体を操作します。
 
@@ -15,8 +15,8 @@
 ## 用意するもの
 
 ```sh
-git clone --recursive https://github.com/pokibon3/ESP32KlipperRemocom.git
-cd ESP32KlipperRemocom
+git clone --recursive https://github.com/pokibon3/ESP32KlipperRemocon.git
+cd ESP32KlipperRemocon
 # Klipper 本家のソース（ESP32Klipper の klippy が使う）
 git clone --depth 1 https://github.com/Klipper3d/klipper.git ESP32Klipper/third_party/klipper
 ```
