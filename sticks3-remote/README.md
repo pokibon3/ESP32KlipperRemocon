@@ -1,7 +1,7 @@
 # Pochitron2 Remote（M5StickS3）
 
 M5StickS3から、AtomS3R版ESP32Klipper（pochitron2）のMoonrakerへ接続する固定設定のリモコンです。
-`~/src/PenPlotter/tools/sticks3-klipper-remote`（pochitron用）をコピーして、接続先を変えたものです。
+`~/src/PenPlotterApp/tools/sticks3-klipper-remote`（pochitron用）をコピーして、接続先を変えたものです。
 
 ## 固定設定
 
