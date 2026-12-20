@@ -16,6 +16,9 @@ namespace rchime {
 // hz 0 = rest.
 void fanfare(const std::function<void(int hz, int ms, int volume)> &beep);
 
+// The splash screen's "ready": a quick upward sweep to a soft high note
+void ready(const std::function<void(int hz, int ms, int volume)> &beep);
+
 // Call every 250 ms with the newest snapshot: true once, when a print has
 // gone from "printing" to "complete" and the head has stopped ("complete"
 // comes when the file's last line is read, while the moves queued ahead

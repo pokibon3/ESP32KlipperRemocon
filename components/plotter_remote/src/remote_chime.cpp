@@ -23,6 +23,19 @@ fanfare(const std::function<void(int, int, int)> &beep)
         beep(2093, 60, v);
 }
 
+void
+ready(const std::function<void(int, int, int)> &beep)
+{
+    // C6 G6 C7 E7, short, then the E7 fading
+    static const int run[][2] = {
+        {1047, 40}, {0, 10}, {1568, 40}, {0, 10}, {2093, 40}, {0, 10}};
+    for (const auto &n : run)
+        beep(n[0], n[1], 70);
+    static const int fade[] = {70, 45, 25, 12, 5};
+    for (int v : fade)
+        beep(2637, 45, v);
+}
+
 bool
 print_done(const kl::PrinterSnapshot &s)
 {
