@@ -6,7 +6,10 @@ Next Heavy Italic, from macOS), set the same way (advance widths, no
 kerning).  The font is not in this repository, only the picture drawn
 from it; this script and ttfont.py (pochitron2 tools/card) remake it:
 
-    python3 tools/mklogo.py [width_px] > components/plotter_remote/src/splash_logo.c
+    python3 tools/mklogo.py 224 > components/plotter_remote/src/splash_logo.c
+    python3 tools/mklogo.py 330 splash_logo_l > components/plotter_remote/src/splash_logo_l.c
+
+(width in pixels, the C name: 320x240 and 480x320 screens).
 
 POCHI_FONT (path:face) and POCHI_CARD (the folder of ttfont.py,
 default ../pochitron2/tools/card) as in mkpochi.py.
@@ -23,6 +26,7 @@ from ttfont import TTFont  # noqa: E402
 FONT = os.environ.get('POCHI_FONT', '/System/Library/Fonts/Avenir Next.ttc:9')
 TEXT = 'Pochitron2'
 WIDTH = int(sys.argv[1]) if len(sys.argv) > 1 else 224
+NAME = sys.argv[2] if len(sys.argv) > 2 else 'splash_logo'
 SS = 4        # subsamples per pixel, each way
 PAD = 1       # empty pixels around
 
@@ -80,14 +84,14 @@ out = sys.stdout
 out.write('// "%s" in %s, %dx%d, 8-bit alpha: made by tools/mklogo.py\n'
           '// (the business card\'s logo font; see there).  Do not edit.\n'
           '#include "lvgl.h"\n\n' % (TEXT, font.name(), W, H))
-out.write('static const uint8_t splash_logo_map[] = {\n')
+out.write('static const uint8_t %s_map[] = {\n' % NAME)
 for i in range(0, len(alpha), 16):
     out.write('    ' + ', '.join('0x%02x' % b for b in alpha[i:i + 16]) + ',\n')
 out.write('};\n\n')
-out.write('const lv_img_dsc_t splash_logo = {\n'
+out.write('const lv_img_dsc_t %s = {\n'
           '    .header = {.cf = LV_IMG_CF_ALPHA_8BIT, .always_zero = 0,\n'
           '               .reserved = 0, .w = %d, .h = %d},\n'
-          '    .data_size = sizeof(splash_logo_map),\n'
-          '    .data = splash_logo_map,\n'
-          '};\n' % (W, H))
+          '    .data_size = sizeof(%s_map),\n'
+          '    .data = %s_map,\n'
+          '};\n' % (NAME, W, H, NAME, NAME))
 sys.stderr.write('%s: %dx%d, %.1f px/em\n' % (font.name(), W, H, scale))

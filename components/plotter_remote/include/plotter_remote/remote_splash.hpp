@@ -34,6 +34,9 @@ struct Config {
     // The name: the business card's "Pochitron2" logo (a picture in its
     // font, tools/mklogo.py), or with logo = false title in Montserrat
     bool logo = true;
+    // The logo picture: nullptr = the one for 320x240, large_logo() for
+    // 480x320 (each is linked only when used)
+    const void *logo_img = nullptr;
     std::string title = "Pochitron2";
     std::string subtitle = "REMOTE";
     std::string version; // top right ("v1.0.0")
@@ -45,6 +48,9 @@ struct Config {
     std::function<void()> on_ready;
 };
 
+const void *large_logo();
+
+// The layout follows the screen size (made for 320x240)
 void show(const Config &cfg);
 bool visible();
 

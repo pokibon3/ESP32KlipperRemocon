@@ -2,7 +2,7 @@
 
 3.2 インチの CYD（Sunton ESP32-2432S032C、静電容量タッチ）を pochitron2 のリモコンにするファームです。中身は JC3248W535 のリモコン（`jc3248-remote`）と同じで、画面の大きさだけが違います。
 
-- 起動画面：青図面風のグリッドの上に「Pochitron2」のロゴが浮かび上がり、その下に光るペンが線を引いて「REMOTE」が出ます。その下に ESP32Klipper の起動画面と同じように起動の段階（microSD、WiFi、Plotter）を状態つきで並べます。右上にはファームのバージョン（`CMakeLists.txt` の `PROJECT_VER`、今は v1.0.0）を出します。本体につながると「READY」と短い音を鳴らして上へスライドして消えます。20 秒でつながらなければそのまま消え、画面のタップでいつでも飛ばせます（`components/plotter_remote/src/remote_splash.cpp`）。ロゴは名刺と同じフォント（Avenir Next Heavy Italic）で描いた画像で、`tools/mklogo.py` で作り直せます。
+- 起動画面：青図面風のグリッドの上に「Pochitron2」のロゴが浮かび上がり、その下に光るペンが線を引いて「REMOTE」が出ます。その下に ESP32Klipper の起動画面と同じように起動の段階（microSD、WiFi、Plotter）を状態つきで並べます。右上にはファームのバージョン（`CMakeLists.txt` の `PROJECT_VER`、今は v1.1.0）を出します。本体につながると「READY」と短い音を鳴らして上へスライドして消えます。20 秒でつながらなければそのまま消え、画面のタップでいつでも飛ばせます（`components/plotter_remote/src/remote_splash.cpp`）。ロゴは名刺と同じフォント（Avenir Next Heavy Italic）で描いた画像で、`tools/mklogo.py` で作り直せます。
 - 画面：本体の CYD と同じタッチ画面（ESP32Klipper の `components/ui`、320×240）。5 つのタブ（Status、Files、Move、Macros、System）が使えます
 - 通信：WiFi で本体の Moonraker 互換 API につなぎ、Mainsail と同じ WebSocket で状態を受け取って命令を送ります（`components/plotter_remote`）
 - Klipper の計算はしません

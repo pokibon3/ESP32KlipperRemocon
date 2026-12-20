@@ -9,7 +9,8 @@
 
 #include "lvgl.h"
 
-extern "C" const lv_img_dsc_t splash_logo; // splash_logo.c
+extern "C" const lv_img_dsc_t splash_logo;   // splash_logo.c
+extern "C" const lv_img_dsc_t splash_logo_l; // splash_logo_l.c
 
 namespace rsplash {
 namespace {
@@ -20,8 +21,7 @@ constexpr uint32_t kCyan = 0x29b6f6, kGreen = 0x66bb6a, kRed = 0xef5350;
 constexpr uint32_t kGrey = 0x78909c, kDim = 0x546e7a;
 
 constexpr int kInkMs = 900;     // the pen draws the line under the name
-constexpr int kTrack = 180;     // loader width
-constexpr int kSeg = 48;        // the segment running in it
+int track_w, seg_w;             // loader, the segment running in it
 
 Config cfg;
 lv_obj_t *page, *title, *subtitle, *ink, *pen, *detail, *track, *seg;
@@ -197,7 +197,7 @@ finish(bool ready)
     lv_obj_set_style_bg_color(seg, lv_color_hex(ready ? kGreen : kGrey), 0);
     lv_obj_set_style_shadow_color(seg, lv_color_hex(ready ? kGreen : kGrey),
                                   0);
-    anim(seg, width_exec, lv_obj_get_width(seg), kTrack, 350, 0,
+    anim(seg, width_exec, lv_obj_get_width(seg), track_w, 350, 0,
          lv_anim_path_ease_out);
     if (ready) {
         lv_label_set_text(detail, "#66bb6a READY#");
@@ -278,6 +278,14 @@ show(const Config &c)
         return;
     cfg = c;
     const int w = LV_HOR_RES, h = LV_VER_RES, cy = h / 2;
+    // Offsets made for 240 lines, and the fonts, grow with the screen
+    auto sc = [h](int v) { return v * h / 240; };
+    const bool big = h >= 300;
+    const lv_font_t *small_font = big ? &lv_font_montserrat_20
+                                      : &lv_font_montserrat_14;
+    const lv_img_dsc_t *img = cfg.logo_img
+                                  ? (const lv_img_dsc_t *)cfg.logo_img
+                                  : &splash_logo;
     page = lv_obj_create(lv_layer_top());
     lv_obj_remove_style_all(page);
     lv_obj_set_size(page, w, h);
@@ -300,22 +308,22 @@ show(const Config &c)
     if (cfg.logo) {
         // 8-bit alpha: drawn in the recolour colour
         title = lv_img_create(page);
-        lv_img_set_src(title, &splash_logo);
+        lv_img_set_src(title, img);
         lv_obj_set_style_img_recolor(title, lv_color_white(), 0);
         lv_obj_set_style_img_recolor_opa(title, LV_OPA_COVER, 0);
         lv_obj_align(title, LV_ALIGN_TOP_MID, 0,
-                     cy - 38 - (int)splash_logo.header.h);
+                     cy - sc(38) - (int)img->header.h);
     } else {
         title = label(page, &lv_font_montserrat_28, 0xffffff,
                       cfg.title.c_str());
         lv_obj_set_style_text_letter_space(title, 2, 0);
-        lv_obj_align(title, LV_ALIGN_TOP_MID, 0, cy - 72);
+        lv_obj_align(title, LV_ALIGN_TOP_MID, 0, cy - sc(72));
     }
     appear(title, 100, 14);
 
-    ink_w = cfg.logo ? (int)splash_logo.header.w : w * 3 / 5;
+    ink_w = cfg.logo ? (int)img->header.w : w * 3 / 5;
     ink = rect(page, 0, 2, kCyan);
-    lv_obj_set_pos(ink, (w - ink_w) / 2, cy - 34);
+    lv_obj_set_pos(ink, (w - ink_w) / 2, cy - sc(34));
     lv_obj_set_style_shadow_color(ink, lv_color_hex(kCyan), 0);
     lv_obj_set_style_shadow_width(ink, 8, 0);
     pen = rect(page, 8, 8, 0xffffff);
@@ -323,13 +331,13 @@ show(const Config &c)
     lv_obj_set_style_shadow_color(pen, lv_color_hex(kCyan), 0);
     lv_obj_set_style_shadow_width(pen, 14, 0);
     lv_obj_set_style_shadow_spread(pen, 2, 0);
-    lv_obj_set_pos(pen, (w - ink_w) / 2 - 4, cy - 37);
+    lv_obj_set_pos(pen, (w - ink_w) / 2 - 4, cy - sc(34) - 3);
     anim(ink, ink_exec, 0, ink_w, kInkMs, 350, lv_anim_path_ease_in_out);
 
-    subtitle = label(page, &lv_font_montserrat_14, kCyan,
+    subtitle = label(page, small_font, kCyan,
                      cfg.subtitle.c_str());
     lv_obj_set_style_text_letter_space(subtitle, 8, 0);
-    lv_obj_align(subtitle, LV_ALIGN_TOP_MID, 4, cy - 24);
+    lv_obj_align(subtitle, LV_ALIGN_TOP_MID, 4, cy - sc(24));
     appear(subtitle, 350 + kInkMs - 200, 0);
 
     // The steps
@@ -339,36 +347,38 @@ show(const Config &c)
     lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
     lv_obj_set_flex_align(row, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER,
                           LV_FLEX_ALIGN_CENTER);
-    lv_obj_set_style_pad_column(row, 6, 0);
+    lv_obj_set_style_pad_column(row, sc(6), 0);
     lv_obj_clear_flag(row, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_align(row, LV_ALIGN_TOP_MID, 0, cy + 10);
+    lv_obj_align(row, LV_ALIGN_TOP_MID, 0, cy + sc(10));
     chips.clear();
     shown.assign(cfg.steps.size(), WAIT);
     for (size_t i = 0; i < cfg.steps.size(); i++) {
-        lv_obj_t *ch = label(row, &lv_font_montserrat_14, 0xeceff1, "");
+        lv_obj_t *ch = label(row, small_font, 0xeceff1, "");
         lv_label_set_recolor(ch, true);
         lv_obj_set_style_border_width(ch, 1, 0);
-        lv_obj_set_style_radius(ch, 10, 0);
-        lv_obj_set_style_pad_hor(ch, 8, 0);
-        lv_obj_set_style_pad_ver(ch, 3, 0);
+        lv_obj_set_style_radius(ch, sc(10), 0);
+        lv_obj_set_style_pad_hor(ch, sc(8), 0);
+        lv_obj_set_style_pad_ver(ch, sc(3), 0);
         chips.push_back(ch);
         set_chip(i, WAIT);
         appear(ch, 1100 + 120 * i, 8);
     }
 
-    detail = label(page, &lv_font_montserrat_14, kGrey, "");
+    detail = label(page, small_font, kGrey, "");
     lv_label_set_recolor(detail, true);
     lv_label_set_long_mode(detail, LV_LABEL_LONG_DOT);
     lv_obj_set_width(detail, w - 24);
     lv_obj_set_style_text_align(detail, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(detail, LV_ALIGN_TOP_MID, 0, cy + 44);
+    lv_obj_align(detail, LV_ALIGN_TOP_MID, 0, cy + sc(44));
     appear(detail, 1400, 0);
 
     // Loader: a glowing segment running in a track
-    track = rect(page, kTrack, 3, 0x1c2a36);
+    track_w = w * 9 / 16;
+    seg_w = track_w * 4 / 15;
+    track = rect(page, track_w, 3, 0x1c2a36);
     lv_obj_set_style_radius(track, 2, 0);
-    lv_obj_align(track, LV_ALIGN_TOP_MID, 0, cy + 72);
-    seg = rect(track, kSeg, 3, kCyan);
+    lv_obj_align(track, LV_ALIGN_TOP_MID, 0, cy + sc(72));
+    seg = rect(track, seg_w, 3, kCyan);
     lv_obj_set_style_radius(seg, 2, 0);
     lv_obj_set_style_shadow_color(seg, lv_color_hex(kCyan), 0);
     lv_obj_set_style_shadow_width(seg, 6, 0);
@@ -376,7 +386,7 @@ show(const Config &c)
     lv_anim_init(&a);
     lv_anim_set_var(&a, seg);
     lv_anim_set_exec_cb(&a, seg_exec);
-    lv_anim_set_values(&a, 0, kTrack - kSeg);
+    lv_anim_set_values(&a, 0, track_w - seg_w);
     lv_anim_set_time(&a, 750);
     lv_anim_set_playback_time(&a, 750);
     lv_anim_set_repeat_count(&a, LV_ANIM_REPEAT_INFINITE);
@@ -398,6 +408,12 @@ show(const Config &c)
     started = lv_tick_get();
     phase = RUNNING;
     timer = lv_timer_create(poll, 100, nullptr);
+}
+
+const void *
+large_logo()
+{
+    return &splash_logo_l;
 }
 
 bool

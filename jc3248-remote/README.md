@@ -12,6 +12,7 @@ Guition JC3248W535 を pochitron2 のリモコンにするファームです。�
 | Macros | 本体の `[gcode_macro]` を実行 |
 | System | 本体とのつながり、WiFi、非常停止、本体の再起動（Restart） |
 
+- 起動画面：ESP32-2432S032C のリモコンと同じスプラッシュ画面（名刺と同じフォントの「Pochitron2」ロゴ、起動の段階 microSD・WiFi・Plotter、右上にバージョン）を、480×320 に合わせた大きさで出します。本体につながると「READY」と音を鳴らして消えます（詳しくは `cyd32-remote/README.md` の起動画面の説明）。バージョンは `CMakeLists.txt` の `PROJECT_VER`（今は v1.1.0）
 - 本体とつながっていないときは、ヘッダーが「Starting」になり、Status タブに理由（WiFi に接続中、本体に接続中）が出ます。
 - 本体の G-code のエラー（`!!`）は、赤い帯で出ます。
 - ジョグなどは、命令を送るだけで、終わるのを待ちません。
